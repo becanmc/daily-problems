@@ -23,7 +23,8 @@ def __julias_birthday_today() -> None:
 
 def rec_sum(array: list[int], n: int, current_sum: int, wanted_sum: int, limit: int) -> int:
     cont = 0
-        
+    
+    print(f"\ncurrent n: {n}")
     if n == 1:
         if wanted_sum == current_sum:
             cont += 1
@@ -34,17 +35,20 @@ def rec_sum(array: list[int], n: int, current_sum: int, wanted_sum: int, limit: 
         else:
             current_sum += array[n]
             cont += rec_sum(array, n - 1, current_sum, wanted_sum, limit)
-
+            
     return cont
     
         
 def countSubarraysWithSumAndMaxAtMost(nums: list[int], 
                                       k: int, M: int) -> int:
     
+    if len(nums) == 0:
+        return 0 
+        
     if len(nums) == 1:
         response = 0
         
-        if nums[0] < M and nums[0] == k:
+        if nums[0] <= M and nums[0] == k:
             response = 1
             
         return response
@@ -58,8 +62,7 @@ def countSubarraysWithSumAndMaxAtMost(nums: list[int],
     )
     
     return cont
-    
-print("\nResponse:")
+
 if __name__ == '__main__':
     nums_count = int(input().strip())
 
