@@ -34,6 +34,8 @@ def rec_sum(array: list[int], n: int, current_sum: int, wanted_sum: int, limit: 
         else:
             current_sum += array[n]
             cont += rec_sum(array, n - 1, current_sum, wanted_sum, limit)
+
+    return cont
     
         
 def countSubarraysWithSumAndMaxAtMost(nums: list[int], 
@@ -57,7 +59,7 @@ def countSubarraysWithSumAndMaxAtMost(nums: list[int],
     
     return cont
     
-print("\nResponse:\n")
+print("\nResponse:")
 if __name__ == '__main__':
     nums_count = int(input().strip())
 
